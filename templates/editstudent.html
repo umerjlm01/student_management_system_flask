@@ -1,0 +1,78 @@
+{% extends 'base.html' %}
+{% block title %}Edit Student{% endblock %}
+
+{% block content %}
+<div class="container mt-5">
+  <div class="row justify-content-center">
+    <div class="col-md-8 col-lg-6">
+      <div class="card shadow-lg border-0 rounded-4">
+        <div class="card-header bg-primary text-white text-center rounded-top-4">
+          <h4 class="mb-0">Edit Student Details</h4>
+        </div>
+        
+
+        <div class="card-body p-4">
+          <form action="{{ url_for('edit', sapid=student[0]) }}" method="post">
+
+            <!-- SAP ID (Read Only) -->
+            <div class="mb-3">
+              <label class="form-label fw-semibold">SAP ID</label>
+              <input type="number" name="sapid" class="form-control" value="{{ student[0] }}" readonly>
+            </div>
+
+            <!-- Name -->
+            <div class="mb-3">
+              <label class="form-label fw-semibold">Name</label>
+              <input type="text" name="name" class="form-control" value="{{ student[1] }}" required>
+            </div>
+
+            <!-- Age -->
+            <div class="mb-3">
+              <label class="form-label fw-semibold">Age</label>
+              <input type="number" name="age" class="form-control" value="{{ student[2] }}" required>
+            </div>
+
+            <!-- Department -->
+            <div class="mb-3">
+              <label class="form-label fw-semibold">Department</label>
+              <select name="department" class="form-select" required>
+                {% for dept in departments %}
+                  <option value="{{ dept }}" {% if student[3] == dept %}selected{% endif %}>{{ dept }}</option>
+                {% endfor %}
+              </select>
+            </div>
+
+            <!-- Grade -->
+            <div class="mb-3">
+              <label class="form-label fw-semibold">Grade</label>
+              <select name="grade" class="form-select" required>
+                {% for grad in grades %}
+                  <option value="{{ grad }}" {% if student[4] == grad %}selected{% endif %}>{{ grad }}</option>
+                {% endfor %}
+              </select>
+            </div>
+
+            <!-- Semester -->
+            <div class="mb-3">
+              <label class="form-label fw-semibold">Semester</label>
+              <select name="semester" class="form-select" required>
+                {% for sem in semesters %}
+                  <option value="{{ sem }}" {% if student[5] == sem %}selected{% endif %}>{{ sem }}</option>
+                {% endfor %}
+              </select>
+            </div>
+
+            <!-- Buttons -->
+            <div class="text-center mt-4">
+              <button type="submit" class="btn btn-success px-4 m-2"> Save Changes</button>
+              <a href="{{ url_for('view') }}" class="btn btn-outline-secondary px-4">Cancel</a>
+            </div>
+
+          </form>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

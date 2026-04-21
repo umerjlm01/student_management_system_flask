@@ -1,0 +1,45 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="login-wrapper">
+    
+
+    <!-- Optional Illustration -->
+    <div class="login-illustration"></div>
+
+    <!-- Welcome Text -->
+    <div class="login-welcome">
+        <h2>Welcome Back!</h2>
+        <p>Enter your credentials to access your account and manage students efficiently.</p>
+    </div>
+
+    <!-- Login Form -->
+    <div class="form-container">
+        <form action="{{ url_for('login') }}" method="post">
+            <div class="mb-3">
+                <label for="email" class="form-label">Email</label>
+                <input name="email" type="email" class="form-control" placeholder="Enter Your Email" required>
+            </div>
+
+            <div class="mb-4">
+                <label for="password" class="form-label">Password</label>
+                <input name="password" type="password" class="form-control" placeholder="Enter Your Password" required>
+            </div>
+
+            <div class="text-center">
+                <button type="submit" class="btn btn-primary">Login</button>
+            </div>
+
+            <div>
+                <p>Don't have an account? <a href="{{ url_for('register') }}">Register</a></p>
+            </div>
+        </form>
+    </div>
+
+    <!-- Info Panel -->
+    <div class="info-panel">
+        <p><strong>Note:</strong> This management system helps admins and staff keep track of students, view details, and manage registrations efficiently. Please ensure your credentials are correct before logging in.</p>
+    </div>
+
+</div>
+{% endblock %}

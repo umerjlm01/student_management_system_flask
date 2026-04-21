@@ -1,0 +1,67 @@
+{% extends 'base.html' %}
+{% block title %}Add Student{% endblock %}
+{% block content %}
+
+{% if message %}
+<div class="alert alert-success text-center" role="alert">
+    {{ message }}
+</div>
+{% endif %}
+
+<div class="form-container">
+    <h2 class="text-center text-primary mb-4">Add Student</h2>
+
+    <form action="{{ url_for('add') }}" method="post" class="student_form">
+
+        <div class="mb-3">
+            <label class="form-label fw-semibold">SAP ID</label>
+            <input type="number" name="sapid" class="form-control" placeholder="Enter SAP ID" required>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label fw-semibold">Name</label>
+            <input type="text" name="name" class="form-control" placeholder="Enter full name" required>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label fw-semibold">Age</label>
+            <input type="number" name="age" class="form-control" placeholder="Enter age" required>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label fw-semibold">Department</label>
+            <select name="department" class="form-select" required>
+                <option value="">Select Department</option>
+                {% for dept in departments %}
+                    <option value="{{ dept }}">{{ dept }}</option>
+                {% endfor %}
+            </select>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label fw-semibold">Grade</label>
+            <select name="grade" class="form-select" required>
+                <option value="">Select Grade</option>
+                {% for grad in grades %}
+                    <option value="{{ grad }}">{{ grad }}</option>
+                {% endfor %}
+            </select>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label fw-semibold">Semester</label>
+            <select name="semester" class="form-select" required>
+                <option value="">Select Semester</option>
+                {% for sem in semesters %}
+                    <option value="{{ sem }}">{{ sem }}</option>
+                {% endfor %}
+            </select>
+        </div>
+
+        <div class="text-center mt-4">
+            <input type="submit" value="Submit" class="btn btn-primary btn-lg px-5">
+        </div>
+    </form>
+</div>
+
+{% endblock %}

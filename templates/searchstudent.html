@@ -1,0 +1,104 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="table-container">
+    <h2 class="text-center mb-4">Search Students</h2>
+
+    <!-- Search Form -->
+    <form action="{{ url_for('search') }}" method="POST" class="d-flex justify-content-center mb-4">
+        <input type="text" name="query" class="form-control w-50 m-2" placeholder="Enter SAP ID or Department" value="{{ query }}" required>
+        <button type="submit" class="btn btn-primary w-50 m-2">Search</button>
+    </form>
+
+    {% if message %}
+      <div class="alert alert-info text-center mt-3">{{ message }}</div>
+    {% endif %}
+
+    {% if students %}
+    <!-- Results Table -->
+    <table class="table table-bordered table-hover text-center align-middle">
+        <thead class="table-dark">
+            <tr>
+                <th>SAP ID</th>
+                <th>Name</th>
+                <th>Age</th>
+                <th>Department</th>
+                <th>Grade</th>
+                <th>Semester</th>
+                <th>QR code</th>
+                <th>Created At</th>
+                {% if session.get('role')  == 'Admin' %}
+                <th>Action</th>
+                {% endif %}
+            </tr>
+        </thead>
+        <tbody>
+            {% for s in students %}
+            <tr>
+                <td>{{ s[0] }}</td>
+                <td>{{ s[1] }}</td>
+                <td>{{ s[2] }}</td>
+                <td>{{ s[3] }}</td>
+                <td>{{ s[4] }}</td>
+                <td>{{ s[5] }}</td>
+                <td>
+                    {% if s[6] %}
+                    <img src="data:image/png;base64,{{ s[6] }}" alt="QR Code" width="100" height="100">
+                    {% else %}
+                    <span class="text-muted">NO QR</span>
+                    {% endif %}
+                </td>
+                <td>{{ s[7] }}</td>
+                {% if session.get('role')== 'Admin' %}
+                <td>
+                    <a href="{{ url_for('edit', sapid=s[0]) }}" class="btn btn-sm btn-warning m-1">Edit</a>
+                    <a href="{{ url_for('delete', sapid=s[0]) }}" class="btn btn-sm btn-danger m-1">Delete</a>
+                </td>
+                {% endif %}
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% endif %}
+
+    <!-- Pagination -->
+    {% if total_pages > 1 %}
+    <nav aria-label="Page navigation">
+        <ul class="pagination justify-content-center">
+            <li class="page-item {% if page == 1 %}disabled{% endif %}">
+                <a class="page-link" href="{{ url_for('search', page=page-1, query=query) }}">Previous</a>
+            </li>
+            {% for p in range(1, total_pages+1) %}
+            <li class="page-item {% if p == page %}active{% endif %}">
+                <a class="page-link" href="{{ url_for('search', page=p, query=query) }}">{{ p }}</a>
+            </li>
+            {% endfor %}
+            <li class="page-item {% if page == total_pages %}disabled{% endif %}">
+                <a class="page-link" href="{{ url_for('search', page=page+1, query=query) }}">Next</a>
+            </li>
+        </ul>
+    </nav>
+    {% endif %}
+</div>
+
+<hr>
+
+<!-- Single Department Pie Chart -->
+{% if chart_labels %}
+<div class="chart-container" style="width:70%; margin:auto;">
+    <h3 class="text-center mb-3">Grade Distribution - {{ query }}</h3>
+    <canvas id="singleDeptChart" width="400" height="400"></canvas>
+</div>
+
+<!-- Pass chart data to JS -->
+<script>
+    const singleDeptChartData = {
+        department: "{{ query }}",
+        labels: {{ chart_labels | tojson }},
+        data: {{ chart_data | tojson }},
+        colors: {{ chart_colors | tojson }}
+    };
+</script>
+{% endif %}
+
+{% endblock %}

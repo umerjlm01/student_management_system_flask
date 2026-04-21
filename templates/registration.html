@@ -1,0 +1,65 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="register-wrapper">
+    
+
+    <!-- Optional Illustration -->
+    <div class="register-illustration"></div>
+
+    <!-- Welcome Text -->
+    <div class="register-welcome">
+        <h2>Create Your Account</h2>
+        <p>Fill in your details below to register and manage students efficiently.</p>
+    </div>
+
+    <!-- Registration Form -->
+    <div class="form-container">
+        <form action="{{ url_for('register') }}" method="post">
+            <div class="mb-3">
+                <label for="name" class="form-label">Name</label>
+                <input name="name" type="text" class="form-control" placeholder="Enter Your Name" required>
+            </div>
+
+            <div class="mb-3">
+                <label for="email" class="form-label">Email</label>
+                <input name="email" type="email" class="form-control" placeholder="Enter Your Email" required>
+            </div>
+
+            <div class="mb-3">
+                <label for="password" class="form-label">Password</label>
+                <input name="password" type="password" class="form-control" placeholder="Enter Your Password" required>
+            </div>
+
+            <div class="mb-3">
+                <label for="repassword" class="form-label">Re-Type Password</label>
+                <input name="repassword" type="password" class="form-control" placeholder="Re-Type Your Password" required>
+            </div>
+
+            <div class="mb-4">
+                <label class="form-label">Role</label>
+                <select name="role" class="form-control" required>
+                    <option value="">Select Role</option>
+                    {% for rol in role %}
+                        <option value="{{ rol }}">{{ rol }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div class="text-center">
+                <button type="submit" class="btn btn-primary">Register</button>
+            </div>
+
+            <div>
+                <p>Already have an account? <a href="{{ url_for('login') }}">Login</a></p>
+            </div>
+        </form>
+    </div>
+
+    <!-- Info Panel -->
+    <div class="info-panel">
+        <p><strong>Note:</strong> Registering an account allows you to access the management system. Choose your role carefully and ensure all information is accurate before submitting.</p>
+    </div>
+
+</div>
+{% endblock %}

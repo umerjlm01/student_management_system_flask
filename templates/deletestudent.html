@@ -1,0 +1,18 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="form-container delete-container">
+    <h2 class="text-center text-danger mb-4">Delete Student</h2>
+
+    <div class="info-panel text-center mb-4">
+        <p>Are you sure you want to delete <strong>{{ student[1] }}</strong>?</p>
+    </div>
+
+    <form action="{{ url_for('delete', sapid=student[0])}}" method="post" class="text-center">
+        <input type="submit" value="Yes, Delete" class="btn btn-danger btn-lg m-2 px-4">
+        <a href="{{ url_for('view') }}" class="btn btn-secondary btn-lg m-2 px-4">Cancel</a>
+    </form>
+</div>
+
+{% endblock %}
